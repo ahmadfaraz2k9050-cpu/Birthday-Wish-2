@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise for Aysho</title>
+<style>
+  body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: linear-gradient(to bottom, #87CEEB, #fff);
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    overflow: hidden;
+    font-family: 'Arial', sans-serif;
+  }
+
+  /* Floating gift box */
+  #gift-box {
+    position: absolute;
+    top: 50px;
+    width: 80px;
+    height: 80px;
+    background: red;
+    border: 5px solid gold;
+    border-radius: 10px;
+    animation: float 2s ease-in-out infinite alternate;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 10;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(20px); }
+  }
+
+  #girl {
+    position: absolute;
+    bottom: 0;
+    width: 80px;
+    height: 150px;
+    background: url('https://i.ibb.co/7RgkJxF/girl-back.png') no-repeat center;
+    background-size: contain;
+    cursor: pointer;
+  }
+
+  #text {
+    position: absolute;
+    bottom: 200px;
+    font-size: 24px;
+    color: #333;
+    text-align: center;
+    width: 100%;
+    animation: fadeIn 1s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Box opening overlay */
+  #overlay {
+    position: absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: rgba(0,0,0,0.5);
+    display:none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: white;
+    text-align: center;
+  }
+
+  #opened-box {
+    width: 200px;
+    height: 200px;
+    background: gold;
+    border-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    margin-bottom: 20px;
+    cursor: pointer;
+  }
+
+  .cards {
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .card {
+    background: white;
+    color: #333;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    font-size: 18px;
+  }
+
+</style>
+</head>
+<body>
+
+<div id="gift-box">🎁</div>
+<div id="girl"></div>
+<div id="text">Tap to jump</div>
+
+<div id="overlay">
+  <div id="opened-box">Happy Birthday AYSHO! 🎉<br>Tap to open</div>
+  <div class="cards">
+    <div class="card">May your life be filled with joy!</div>
+    <div class="card">Wishing you endless blessings 🌸</div>
+    <div class="card">May Allah grant you happiness and health 🤲</div>
+    <div class="card">Keep smiling, beautiful Aysho! 😄</div>
+    <div class="card">A year full of success and love ❤️</div>
+  </div>
+</div>
+
+<script>
+  const girl = document.getElementById('girl');
+  const text = document.getElementById('text');
+  const giftBox = document.getElementById('gift-box');
+  const overlay = document.getElementById('overlay');
+  const openedBox = document.getElementById('opened-box');
+  const cards = document.querySelector('.cards');
+
+  let attempts = 0;
+  const maxAttempts = 3;
+
+  // Position the girl beneath the gift box
+  girl.style.left = (window.innerWidth/2 - 40) + 'px';
+  giftBox.style.left = (window.innerWidth/2 - 40) + 'px';
+
+  girl.addEventListener('click', () => {
+    if (attempts < maxAttempts - 1) {
+      attempts++;
+      text.innerHTML = `Try again! 😂`;
+      girl.style.transform = 'translateY(-50px)';
+      setTimeout(() => {
+        girl.style.transform = 'translateY(0)';
+        text.innerHTML = 'Tap to jump';
+      }, 500);
+    } else {
+      text.style.display = 'none';
+      girl.style.transform = 'translateY(-50px)';
+      setTimeout(() => {
+        overlay.style.display = 'flex';
+      }, 500);
+    }
+  });
+
+  openedBox.addEventListener('click', () => {
+    openedBox.style.display = 'none';
+    cards.style.display = 'flex';
+  });
+
+</script>
+
+</body>
+</html>
